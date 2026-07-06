@@ -13,8 +13,6 @@ function ForgotPassword() {
   const [err,setErr]=useState("")
   const navigate=useNavigate()
 const [loading,setLoading]=useState(false)
-
-
   const handleSendOtp=async () => {
     setLoading(true)
     try {

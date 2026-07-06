@@ -13,7 +13,7 @@ const userSlice = createSlice({
     totalAmount: 0,
     myOrders: [],
     searchItems: null,
-    socket: null
+    // Remove: socket: null
   },
   reducers: {
     setUserData: (state, action) => {
@@ -34,9 +34,9 @@ const userSlice = createSlice({
     setItemsInMyCity: (state, action) => {
       state.itemsInMyCity = action.payload
     },
-    setSocket: (state, action) => {
-      state.socket = action.payload
-    },
+    // Remove: setSocket: (state, action) => {
+    //   state.socket = action.payload
+    // },
     addToCart: (state, action) => {
       const cartItem = action.payload
       const existingItem = state.cartItems.find(i => i.id == cartItem.id)
@@ -47,14 +47,11 @@ const userSlice = createSlice({
       }
 
       state.totalAmount = state.cartItems.reduce((sum, i) => sum + i.price * i.quantity, 0)
-
     },
 
     setTotalAmount: (state, action) => {
       state.totalAmount = action.payload
-    }
-
-    ,
+    },
 
     updateQuantity: (state, action) => {
       const { id, quantity } = action.payload
@@ -75,9 +72,8 @@ const userSlice = createSlice({
     },
     addMyOrder: (state, action) => {
       state.myOrders = [action.payload, ...state.myOrders]
-    }
+    },
 
-    ,
     updateOrderStatus: (state, action) => {
       const { orderId, shopId, status } = action.payload
       const order = state.myOrders.find(o => o._id == orderId)
@@ -105,5 +101,23 @@ const userSlice = createSlice({
   }
 })
 
-export const { setUserData, setCurrentAddress, setCurrentCity, setCurrentState, setShopsInMyCity, setItemsInMyCity, addToCart, updateQuantity, removeCartItem, setMyOrders, addMyOrder, updateOrderStatus, setSearchItems, setTotalAmount, setSocket ,updateRealtimeOrderStatus} = userSlice.actions
+export const { 
+  setUserData, 
+  setCurrentAddress, 
+  setCurrentCity, 
+  setCurrentState, 
+  setShopsInMyCity, 
+  setItemsInMyCity, 
+  addToCart, 
+  updateQuantity, 
+  removeCartItem, 
+  setMyOrders, 
+  addMyOrder, 
+  updateOrderStatus, 
+  setSearchItems, 
+  setTotalAmount, 
+  // Remove: setSocket,
+  updateRealtimeOrderStatus
+} = userSlice.actions
+
 export default userSlice.reducer

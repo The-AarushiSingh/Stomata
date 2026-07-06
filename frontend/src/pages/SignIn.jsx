@@ -7,16 +7,15 @@ import { useNavigate } from 'react-router-dom';
 import axios from "axios"
 import { serverUrl } from '../App';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
-import { auth } from '../../firebase.js';
+import { auth } from '../../firebase';
 import { ClipLoader } from 'react-spinners';
 import { useDispatch } from 'react-redux';
 import { setUserData } from '../redux/userSlice';
 function SignIn() {
-    const primaryColor = "#0D0B61";
-  const hoverColor = "#294669";
-  const bgColor = "#F8FAFC";
-  const borderColor = "#478B8D";
-  const yellow = "#E4D329";
+    const primaryColor = "#ff4d2d";
+    const hoverColor = "#e64323";
+    const bgColor = "#fff9f6";
+    const borderColor = "#ddd";
     const [showPassword, setShowPassword] = useState(false)
     const navigate=useNavigate()
     const [email,setEmail]=useState("")
